@@ -62,6 +62,12 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .opt .t{flex:1}
 .opt .t p{color:var(--muted);font-size:.95rem;margin:4px 0 0}
 .opt h3{font-size:1.05rem}
+.opt{position:relative}
+.info{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border-radius:50%;border:1.5px solid var(--soft);background:none;color:var(--muted);font:600 12px/1 var(--serif);font-style:italic;cursor:pointer;vertical-align:2px;padding:0;transition:color .18s var(--ease),border-color .18s var(--ease)}
+.info:hover,.info[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+.info:focus-visible{outline:3px solid rgba(10,132,255,.35);outline-offset:2px}
+.tip{position:absolute;left:12px;right:12px;top:calc(100% - 8px);z-index:20;background:var(--ink);color:#fff;font-size:.88rem;line-height:1.5;border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-strong)}
+.tip[hidden]{display:none}
 .price{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:var(--ink);color:#fff;border-radius:var(--pill);padding:3px 10px;margin-left:6px;vertical-align:2px}
 
@@ -83,18 +89,7 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .step-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 
 /* radio cards */
-.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.radios label{display:block;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px;cursor:pointer;background:var(--surface)}
-.radios input{position:absolute;opacity:0}
-.radios label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-tint)}
-.radios label:has(input:focus-visible){outline:3px solid rgba(10,132,255,.35)}
-.radios b{display:block;font-size:.95rem}
-.radios span{font-size:.88rem;color:var(--muted)}
-.opt.col{display:block}
-.radios .step{margin:12px 0 8px}
-.radios .step button{width:34px;height:34px;font-size:17px}
-.radios .step output{min-width:58px;font-size:1rem}
-.radios small{display:block;font-size:.8rem;color:var(--soft);line-height:1.4}
+.opt .fix{margin-top:12px;color:var(--ink);font-size:.95rem}
 
 /* summary */
 .sum{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-strong)}
@@ -195,8 +190,7 @@ body.accepted .pre{display:none}
   .opt .t{flex-basis:100%}
   .opt .price{margin-right:auto;align-self:center}
   .step-col .price{margin:0;align-self:flex-end}
-  .radios{grid-template-columns:1fr}
-  .card{padding:1rem}
+    .card{padding:1rem}
   .ico{width:40px;height:40px;margin-bottom:.9rem}
   .ico svg{width:21px;height:21px}
   .card h3{font-size:1rem}
@@ -270,7 +264,9 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
       </div>
 
       <div class="opt">
-        <div class="t"><h3>Weitere Korrekturschleifen</h3><p>Eine ist im Mantel enthalten.</p></div>
+        <div class="t"><h3>Weitere Korrekturschleifen <button type="button" class="info" id="info-runde" aria-label="Bedingungen für Korrekturschleifen" aria-expanded="false" aria-controls="tip-runde">i</button></h3><p>Eine ist im Mantel enthalten.</p>
+          <div class="tip" id="tip-runde" role="note" hidden>Eine Korrekturschleife ist eine gesammelte Rückmeldung von Euch zur kompletten Ausgabe. Sie umfasst Anpassungen an dem, was ich gezeigt habe, z. B. Farben, Abstände, Bildauswahl, Reihenfolge oder die Anordnung einzelner Elemente. Nicht enthalten sind neue Rubriken oder Funktionen außerhalb des Leistungsumfangs und ein kompletter Neuentwurf. Ich setze Eure Rückmeldung innerhalb von 5 Werktagen um. Geht ein Wunsch über eine Korrektur hinaus, sage ich Euch das vorher, und Ihr entscheidet.</div>
+        </div>
         <div class="step-col">
           <div class="step">
             <button type="button" id="r-minus" aria-label="Eine Korrekturschleife weniger">−</button>
@@ -287,18 +283,9 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
         <label class="sw" aria-label="STRIVE 100 hinzufügen"><input type="checkbox" id="o-s100"><span></span></label>
       </div>
 
-      <div class="opt col">
+      <div class="opt">
         <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p></div>
-        <div class="radios" role="radiogroup" aria-label="Betreuung">
-          <label><input type="radio" name="betreuung" value="bedarf" checked><b>Nach Bedarf</b><span id="p-stunde"></span></label>
-          <label><input type="radio" name="betreuung" value="quartal"><b>Stunden pro Quartal</b>
-            <span class="step">
-              <button type="button" id="h-minus" aria-label="Eine Stunde weniger">−</button>
-              <output id="o-stunden" aria-live="polite"></output>
-              <button type="button" id="h-plus" aria-label="Eine Stunde mehr">+</button>
-            </span>
-            <span id="p-quartal"></span></label>
-        </div>
+        <p class="fix"><b>Nach Bedarf</b>, <span id="p-stunde"></span></p>
       </div>
 
       <aside class="sum" aria-live="polite">
@@ -318,7 +305,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 <section>
   <div class="wrap">
     <p class="eyebrow">Das ist immer drin</p>
-    <h2>Der Mantel für alle künftigen <em>online Artikel</em></h2>
+    <h2>Der Mantel für alle künftigen <em>Ausgaben</em></h2>
     <ul class="cards inc" role="list">
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="10" rx="1.2"/></svg></span><h3>Neue Gestaltung aller Rubriken</h3><span class="txt">Vom Cover bis zur letzten Kolumne, für Laptop und Handy. Im STRIVE-Look, gebaut darauf, dass gelesen und geklickt wird.</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span><h3>Alle Bausteine aus Eurem Prototyp</h3><span class="txt">Video, Audio, Infokarten, Reiter, Fotostrecken, Kennzahlen. Nichts Neues, alles schöner.</span></li>
@@ -337,12 +324,12 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
     <h2>Fertig, bevor Ihr in die <em>Produktion</em> geht</h2>
     <ol class="cards tl">
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg></span><div class="d">So schnell wie möglich</div><span class="txt">Kick-off-Call</span></li>
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div class="d">13. Februar</div><span class="txt">Die ersten 3 Seiten: Cover &amp; Inhalt, Interview, Story</span></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div class="d">13. Februar</div><span class="txt">Die ersten 3 Seiten: Cover &amp; Inhalt, Interview, Story, Abstimmung der Richtung im Call</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 12h5"/></svg></span><div class="d">20. März</div><span class="txt">Komplette Ausgabe, danach Eure Korrekturen</span></li>
       <li class="card" id="tl-s100" hidden><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><div class="d">17. April</div><span class="txt">STRIVE 100 als Listing-Format</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/><path d="M5 21h14"/></svg></span><div class="d">30. April</div><span class="txt">Übergabe an Euren Shopify-Entwickler &amp; KI-Testlauf</span></li>
     </ol>
-    <p class="tl-note">Die Termine dazwischen sind Richtwerte und können sich verschieben. Fest steht nur die Deadline: die Übergabe am 30. April.</p>
+    <p class="tl-note">Die Termine dazwischen sind Richtwerte. Fest zugesagt ist die Übergabe am 30. April, sofern Ihr Inhalte bereitstellt und Freigaben innerhalb von 5 Werktagen gebt.</p>
   </div>
 </section>
 
@@ -369,11 +356,20 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
       </ul>
     </details>
     <details>
+      <summary>Übergabe &amp; Fehler</summary>
+      <ul>
+        <li>Nach der Übergabe habt Ihr 14 Tage, den Mantel zu prüfen. Fehler, die Ihr in dieser Zeit meldet, behebe ich ohne Berechnung.</li>
+        <li>Als Fehler gilt, wenn der Mantel in den aktuellen Versionen von Chrome, Safari, Firefox oder Edge nicht so funktioniert wie bei der Übergabe.</li>
+        <li>Alles, was nach der Übergabe von Euch, Eurer KI oder Eurem Shopify-Entwickler verändert wurde, sowie neue Wünsche rechne ich nach Aufwand ab (60 € pro Stunde).</li>
+      </ul>
+    </details>
+    <details>
       <summary>Zahlung &amp; Rechnung</summary>
       <ul>
         <li>50 % bei Beauftragung, 50 % bei Übergabe. Zahlbar innerhalb von 14 Tagen.</li>
-        <li>Betreuung pro Quartal wird jeweils zu Quartalsbeginn berechnet.</li>
         <li class="pruefen">Rechnungsstellung durch Pacific Origins LLC (USA). Keine deutsche Umsatzsteuer, Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).</li>
+        <li>Mit vollständiger Zahlung erhaltet Ihr die uneingeschränkten, zeitlich unbefristeten Nutzungsrechte an Gestaltung und Code des Mantels.</li>
+        <li>Nach Erscheinen der ersten Ausgabe darf ich das Projekt als Referenz zeigen.</li>
         <li>Dieses Angebot gilt bis <span id="valid"></span>.</li>
       </ul>
     </details>
@@ -442,10 +438,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 const CONFIG = {
   quoteRef: "ANG-21-12-2026",            // Angebotsnummer
   validUntil: "31.01.2027",
-  prices: { base: 4900, runde: 390, s100: 1300, stunde: 60 },
-  // Betreuung pro Quartal: Stundensatz nach gebuchten Stunden (ab ... Std.)
-  stufen: [[15, 47], [10, 50], [5, 55]],
-  minStunden: 5, maxStunden: 40, startStunden: 15,
+  prices: { base: 5900, runde: 390, s100: 1300, stunde: 60 },
   maxRunden: 3,
   contactEmail: "info@martinjason.com",
   bookingUrl: "https://martinjason.com/booking",
@@ -458,7 +451,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const eur = n => n.toLocaleString("de-DE") + " €";
 const P = CONFIG.prices;
-const state = { runden:0, s100:false, betreuung:"bedarf", stunden:CONFIG.startStunden };
+const state = { runden:0, s100:false };
 
 if (new URLSearchParams(location.search).has("entwurf")) document.body.classList.add("draft");
 
@@ -468,8 +461,7 @@ $("valid").textContent = CONFIG.validUntil;
 $("p-base").textContent = eur(P.base);
 $("p-runde").textContent = eur(P.runde);
 $("p-s100").textContent = "+ " + eur(P.s100);
-$("p-stunde").textContent = "für " + eur(P.stunde) + " pro Stunde.";
-const rate = h => CONFIG.stufen.find(([ab]) => h >= ab)[1];
+$("p-stunde").textContent = eur(P.stunde) + " pro Stunde";
 $("book").href = CONFIG.bookingUrl;
 $("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Frage zum Angebot " + CONFIG.quoteRef);
 
@@ -478,8 +470,7 @@ function calc() {
   if (state.runden) lines.push([state.runden + " weitere Korrekturschleife" + (state.runden > 1 ? "n" : ""), state.runden * P.runde]);
   if (state.s100) lines.push(["STRIVE 100", P.s100]);
   const once = lines.reduce((s, l) => s + l[1], 0);
-  const quarter = state.betreuung === "quartal" ? state.stunden * rate(state.stunden) : 0;
-  return { lines, once, quarter };
+  return { lines, once };
 }
 
 function render() {
@@ -488,11 +479,7 @@ function render() {
   $("mtotal").textContent = eur(r.once);
   $("lines").innerHTML = "";
   r.lines.forEach(([t, v]) => { const li = document.createElement("li"); li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = t; li.children[1].textContent = eur(v); $("lines").appendChild(li); });
-  $("recur").textContent = r.quarter ? "+ Betreuung: " + state.stunden + " Std. × " + eur(rate(state.stunden)) + " = " + eur(r.quarter) + " pro Quartal" : "Betreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)";
-  $("o-stunden").textContent = state.stunden + " Std.";
-  $("h-minus").disabled = state.stunden <= CONFIG.minStunden;
-  $("h-plus").disabled = state.stunden >= CONFIG.maxStunden;
-  $("p-quartal").textContent = eur(state.stunden * rate(state.stunden)) + " pro Quartal (" + eur(rate(state.stunden)) + "/Std.)";
+  $("recur").textContent = "Betreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)";
   const half = Math.round(r.once / 2);
   $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
   $("o-runden").textContent = state.runden;
@@ -506,11 +493,16 @@ function render() {
 $("o-s100").addEventListener("change", e => { state.s100 = e.target.checked; render(); });
 $("r-minus").addEventListener("click", () => { state.runden = Math.max(0, state.runden - 1); render(); });
 $("r-plus").addEventListener("click", () => { state.runden = Math.min(CONFIG.maxRunden, state.runden + 1); render(); });
-const pickQuartal = () => { const q = document.querySelector("input[name=betreuung][value=quartal]"); q.checked = true; state.betreuung = "quartal"; };
-$("h-minus").addEventListener("click", e => { e.preventDefault(); pickQuartal(); state.stunden = Math.max(CONFIG.minStunden, state.stunden - 1); render(); });
-$("h-plus").addEventListener("click", e => { e.preventDefault(); pickQuartal(); state.stunden = Math.min(CONFIG.maxStunden, state.stunden + 1); render(); });
-document.querySelectorAll("input[name=betreuung]").forEach(i => i.addEventListener("change", e => { state.betreuung = e.target.value; render(); }));
 render();
+
+/* ===== Info-Box Korrekturschleifen ===== */
+(() => {
+  const btn = $("info-runde"), tip = $("tip-runde");
+  const set = open => { tip.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", e => { e.stopPropagation(); set(tip.hidden); });
+  document.addEventListener("click", e => { if (!tip.hidden && !tip.contains(e.target)) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !tip.hidden) { set(false); btn.focus(); } });
+})();
 
 /* ===== Unterschrift ===== */
 const sig = (() => {
@@ -577,7 +569,7 @@ $("form").addEventListener("submit", async e => {
 
   if (useSb) {
     try {
-      const res = await sb("quote_acceptances", { quote_ref: CONFIG.quoteRef, selection, total_once: r.once, total_quarter: r.quarter, name, role, email, signature, user_agent: navigator.userAgent });
+      const res = await sb("quote_acceptances", { quote_ref: CONFIG.quoteRef, selection, total_once: r.once, total_quarter: 0, name, role, email, signature, user_agent: navigator.userAgent });
       if (!res.ok) throw new Error(res.status);
     } catch (x) {
       err.textContent = "Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib mir an " + CONFIG.contactEmail + ".";
@@ -587,7 +579,7 @@ $("form").addEventListener("submit", async e => {
     const body = "Hallo Jason,\n\nhiermit beauftrage ich verbindlich das Angebot " + CONFIG.quoteRef + " mit dieser Auswahl:\n\n" +
       r.lines.map(([t, v]) => "- " + t + ": " + eur(v)).join("\n") +
       "\n\nEinmalig gesamt: " + eur(r.once) + " netto" +
-      (r.quarter ? "\nBetreuung: " + state.stunden + " Std. pro Quartal, " + eur(r.quarter) + " pro Quartal" : "\nBetreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)") +
+      "\nBetreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)" +
       "\n\n" + name + (role ? ", " + role : "") + "\n" + email;
     location.href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Beauftragung " + CONFIG.quoteRef) + "&body=" + encodeURIComponent(body);
   }

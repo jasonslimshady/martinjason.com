@@ -33,7 +33,7 @@ const eur = (n: unknown) => Number(n || 0).toLocaleString("de-DE") + " €";
 
 type Row = {
   id: string; quote_ref: string; selection: { lines?: [string, number][] } & Record<string, unknown>;
-  total_once: number; total_quarter: number; name: string; role: string | null; email: string;
+  total_once: number; name: string; role: string | null; email: string;
   accepted_at: string; signature: string | null;
 };
 
@@ -67,13 +67,7 @@ function linesTable(r: Row) {
   return { html: `<table style="border-collapse:collapse;width:100%;max-width:520px">${rows}</table>`, text };
 }
 
-const betreuung = (r: Row) => {
-  const h = Number(r.selection?.stunden) || 0;
-  if (Number(r.total_quarter) > 0) {
-    return h ? `${h} Std. pro Quartal à ${eur(Number(r.total_quarter) / h)} = ${eur(r.total_quarter)} pro Quartal` : `${eur(r.total_quarter)} pro Quartal`;
-  }
-  return "nach Bedarf (60 € pro Stunde)";
-};
+const betreuung = (_r: Row) => "nach Bedarf (60 € pro Stunde)";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
