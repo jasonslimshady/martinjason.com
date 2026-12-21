@@ -118,7 +118,6 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .card h3{margin:0 0 .5rem}
 .card p,.card span.txt{margin:0;color:var(--muted);font-size:.98rem;line-height:1.55;display:block}
 .tl{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tl:has(#tl-s100:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
 .tl li[hidden]{display:none}
 .tl-note{margin:1rem 0 0;font-size:.92rem;color:var(--muted)}
 .tl .d{font-weight:600;color:var(--accent);font-size:.9rem;margin-bottom:.35rem;font-variant-numeric:tabular-nums}
@@ -176,8 +175,7 @@ body.accepted .pre{display:none}
   .pdp-media{position:static;margin-top:1.5rem}
   .pdp-cfg{margin-top:2rem}
   .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl,.tl:has(#tl-s100:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tl:has(#tl-s100:not([hidden])) li:last-child{grid-column:1/-1}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:#fff;border-radius:var(--pill);padding:10px 10px 10px 22px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
   .mbar small{display:block;font-size:.72rem;color:rgba(255,255,255,.6)}
   .mbar b{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -277,15 +275,9 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
         </div>
       </div>
 
-      <div class="opt">
-        <div class="t"><h3>STRIVE 100 als Listing-Format</h3><p>Die 100 einflussreichsten Frauen digital: Kategorien, Porträt-Karten, Filter. Rechtzeitig fürs Listing im Juni.</p></div>
-        <div class="price" id="p-s100"></div>
-        <label class="sw" aria-label="STRIVE 100 hinzufügen"><input type="checkbox" id="o-s100"><span></span></label>
-      </div>
-
-      <div class="opt">
-        <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p></div>
-        <p class="fix"><b>Nach Bedarf</b>, <span id="p-stunde"></span></p>
+      <div class="opt base">
+        <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p>
+          <p class="fix"><b>Nach Bedarf</b>,<br><span id="p-stunde"></span></p></div>
       </div>
 
       <aside class="sum" aria-live="polite">
@@ -326,7 +318,6 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg></span><div class="d">So schnell wie möglich</div><span class="txt">Kick-off-Call</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div class="d">13. Februar</div><span class="txt">Die ersten 3 Seiten: Cover &amp; Inhalt, Interview, Story, Abstimmung der Richtung im Call</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 12h5"/></svg></span><div class="d">20. März</div><span class="txt">Komplette Ausgabe, danach Eure Korrekturen</span></li>
-      <li class="card" id="tl-s100" hidden><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><div class="d">17. April</div><span class="txt">STRIVE 100 als Listing-Format</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/><path d="M5 21h14"/></svg></span><div class="d">30. April</div><span class="txt">Übergabe an Euren Shopify-Entwickler &amp; KI-Testlauf</span></li>
     </ol>
     <p class="tl-note">Die Termine dazwischen sind Richtwerte. Fest zugesagt ist die Übergabe am 30. April, sofern Ihr Inhalte bereitstellt und Freigaben innerhalb von 5 Werktagen gebt.</p>
@@ -438,7 +429,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 const CONFIG = {
   quoteRef: "ANG-21-12-2026",            // Angebotsnummer
   validUntil: "31.01.2027",
-  prices: { base: 5900, runde: 390, s100: 1300, stunde: 60 },
+  prices: { base: 5900, runde: 390, stunde: 60 },
   maxRunden: 3,
   contactEmail: "info@martinjason.com",
   bookingUrl: "https://martinjason.com/booking",
@@ -451,7 +442,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const eur = n => n.toLocaleString("de-DE") + " €";
 const P = CONFIG.prices;
-const state = { runden:0, s100:false };
+const state = { runden:0 };
 
 if (new URLSearchParams(location.search).has("entwurf")) document.body.classList.add("draft");
 
@@ -460,7 +451,6 @@ $("year").textContent = new Date().getFullYear();
 $("valid").textContent = CONFIG.validUntil;
 $("p-base").textContent = eur(P.base);
 $("p-runde").textContent = eur(P.runde);
-$("p-s100").textContent = "+ " + eur(P.s100);
 $("p-stunde").textContent = eur(P.stunde) + " pro Stunde";
 $("book").href = CONFIG.bookingUrl;
 $("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Frage zum Angebot " + CONFIG.quoteRef);
@@ -468,7 +458,6 @@ $("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURICompon
 function calc() {
   const lines = [["Mantel", P.base]];
   if (state.runden) lines.push([state.runden + " weitere Korrekturschleife" + (state.runden > 1 ? "n" : ""), state.runden * P.runde]);
-  if (state.s100) lines.push(["STRIVE 100", P.s100]);
   const once = lines.reduce((s, l) => s + l[1], 0);
   return { lines, once };
 }
@@ -486,11 +475,9 @@ function render() {
   $("p-runde").hidden = state.runden === 0;
   $("r-minus").disabled = state.runden <= 0;
   $("r-plus").disabled = state.runden >= CONFIG.maxRunden;
-  $("tl-s100").hidden = !state.s100;
   $("submit").textContent = "Verbindlich beauftragen · " + eur(r.once);
 }
 
-$("o-s100").addEventListener("change", e => { state.s100 = e.target.checked; render(); });
 $("r-minus").addEventListener("click", () => { state.runden = Math.max(0, state.runden - 1); render(); });
 $("r-plus").addEventListener("click", () => { state.runden = Math.min(CONFIG.maxRunden, state.runden + 1); render(); });
 render();
