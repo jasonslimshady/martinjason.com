@@ -163,6 +163,14 @@ body.accepted .pre{display:none}
 .files small{color:var(--muted)}
 .tick{width:48px;height:48px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
 
+/* Desktop: Kleingedrucktes + Beauftragen mittig */
+@media (min-width:901px){
+  .centered .wrap{text-align:center}
+  .centered details,.centered .form,.centered .files{margin-inline:auto;text-align:left}
+  .centered .tick{margin-inline:auto}
+  .centered #done-txt{max-width:640px;margin-inline:auto}
+}
+
 /* mobile sticky total */
 .mbar{display:none}
 
@@ -339,7 +347,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 </section>
 
 <!-- KLEINGEDRUCKTES -->
-<section>
+<section class="centered">
   <div class="wrap">
     <p class="eyebrow">Das Kleingedruckte</p>
     <h2>Damit wir vom <em>Gleichen</em> sprechen</h2>
@@ -373,7 +381,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 </section>
 
 <!-- BEAUFTRAGEN -->
-<section id="beauftragen">
+<section id="beauftragen" class="centered">
   <div class="wrap">
     <div class="pre">
       <p class="eyebrow">Beauftragen</p>
@@ -488,6 +496,7 @@ function render() {
   const half = Math.round(r.once / 2);
   $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
   $("o-runden").textContent = state.runden;
+  $("p-runde").hidden = state.runden === 0;
   $("r-minus").disabled = state.runden <= 0;
   $("r-plus").disabled = state.runden >= CONFIG.maxRunden;
   $("tl-s100").hidden = !state.s100;
