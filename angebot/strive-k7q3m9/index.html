@@ -261,7 +261,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
         <div class="price" id="p-base"></div>
       </div>
 
-      <div class="opt">
+      <div class="opt" id="opt-runde">
         <div class="t"><h3>Weitere Korrekturschleifen <button type="button" class="info" id="info-runde" aria-label="Bedingungen für Korrekturschleifen" aria-expanded="false" aria-controls="tip-runde">i</button></h3><p>Eine ist im Mantel enthalten.</p>
           <div class="tip" id="tip-runde" role="note" hidden>Eine Korrekturschleife ist eine gesammelte Rückmeldung von Euch zur kompletten Ausgabe. Sie umfasst Anpassungen an dem, was ich gezeigt habe, z. B. Farben, Abstände, Bildauswahl, Reihenfolge oder die Anordnung einzelner Elemente. Nicht enthalten sind neue Rubriken oder Funktionen außerhalb des Leistungsumfangs und ein kompletter Neuentwurf. Ich setze Eure Rückmeldung innerhalb von 5 Werktagen um. Geht ein Wunsch über eine Korrektur hinaus, sage ich Euch das vorher, und Ihr entscheidet.</div>
         </div>
@@ -473,6 +473,7 @@ function render() {
   $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
   $("o-runden").textContent = state.runden;
   $("p-runde").hidden = state.runden === 0;
+  $("opt-runde").classList.toggle("base", state.runden > 0);
   $("r-minus").disabled = state.runden <= 0;
   $("r-plus").disabled = state.runden >= CONFIG.maxRunden;
   $("submit").textContent = "Verbindlich beauftragen · " + eur(r.once);
