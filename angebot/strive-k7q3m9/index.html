@@ -80,6 +80,7 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .step button:hover:not(:disabled){background:var(--surface-2)}
 .step button:disabled{opacity:.35;cursor:default}
 .step output{min-width:22px;text-align:center;font-weight:600;font-size:1.1rem}
+.step-col{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 
 /* radio cards */
 .radios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -99,6 +100,7 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .sum{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-strong)}
 .sum .k{font-size:.8rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.14em;font-weight:500}
 .big{font-size:clamp(2.4rem,4vw,3rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.big .netto{font-size:1.15rem;font-weight:500;letter-spacing:0;margin-left:10px;color:rgba(255,255,255,.7)}
 .sum .net{font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.6)}
 .lines{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.14)}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.9rem}
@@ -184,6 +186,7 @@ body.accepted .pre{display:none}
   .opt{flex-wrap:wrap}
   .opt .t{flex-basis:100%}
   .opt .price{margin-right:auto;align-self:center}
+  .step-col .price{margin:0;align-self:flex-end}
   .radios{grid-template-columns:1fr}
   .card{padding:1rem}
   .ico{width:40px;height:40px;margin-bottom:.9rem}
@@ -219,7 +222,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
   section{padding:18px 0;break-inside:avoid}
   .card,.opt{box-shadow:none}
   .sum{background:#fff;color:#000;border:1px solid #000;box-shadow:none}
-  .sum .k,.sum .net,.pay,.recur,.lines li{color:#000}
+  .sum .k,.sum .net,.pay,.recur,.lines li,.big .netto{color:#000}
   .lines{border-color:#000}.lines li{border-color:#999}
   body.accepted .pre{display:block}
 }
@@ -259,11 +262,14 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
       </div>
 
       <div class="opt">
-        <div class="t"><h3>Weitere Korrekturschleifen</h3><p>Eine ist im Mantel enthalten. Jede weitere: <span id="p-runde"></span>.</p></div>
-        <div class="step">
-          <button type="button" id="r-minus" aria-label="Eine Korrekturschleife weniger">−</button>
-          <output id="o-runden" aria-live="polite">0</output>
-          <button type="button" id="r-plus" aria-label="Eine Korrekturschleife mehr">+</button>
+        <div class="t"><h3>Weitere Korrekturschleifen</h3><p>Eine ist im Mantel enthalten.</p></div>
+        <div class="step-col">
+          <div class="step">
+            <button type="button" id="r-minus" aria-label="Eine Korrekturschleife weniger">−</button>
+            <output id="o-runden" aria-live="polite">0</output>
+            <button type="button" id="r-plus" aria-label="Eine Korrekturschleife mehr">+</button>
+          </div>
+          <div class="price" id="p-runde"></div>
         </div>
       </div>
 
@@ -277,7 +283,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
         <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p></div>
         <div class="radios" role="radiogroup" aria-label="Betreuung">
           <label><input type="radio" name="betreuung" value="bedarf" checked><b>Nach Bedarf</b><span id="p-stunde"></span></label>
-          <label><input type="radio" name="betreuung" value="quartal"><b>Stunden pro Quartal</b><small id="p-stufen"></small>
+          <label><input type="radio" name="betreuung" value="quartal"><b>Stunden pro Quartal</b>
             <span class="step">
               <button type="button" id="h-minus" aria-label="Eine Stunde weniger">−</button>
               <output id="o-stunden" aria-live="polite"></output>
@@ -289,8 +295,8 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 
       <aside class="sum" aria-live="polite">
         <div class="k">Einmalig</div>
-        <div class="big" id="total"></div>
-        <div class="net">Nettobetrag. Die Leistung erbringt die Pacific Origins LLC (USA). Die Umsatzsteuer schuldet Ihr als Leistungsempfänger (Steuerschuldnerschaft des Leistungsempfängers, Reverse Charge nach § 13b UStG), sie wird daher nicht ausgewiesen.</div>
+        <div class="big"><span id="total"></span><span class="netto">Netto</span></div>
+        <div class="net">Die Leistung erbringt die Pacific Origins LLC (USA). Die Umsatzsteuer schuldet Ihr als Leistungsempfänger (Steuerschuldnerschaft des Leistungsempfängers, Reverse Charge nach § 13b UStG), sie wird daher nicht ausgewiesen.</div>
         <ul class="lines" id="lines"></ul>
         <div class="recur" id="recur"></div>
         <div class="pay" id="pay"></div>
@@ -358,7 +364,7 @@ body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
       <summary>Zahlung &amp; Rechnung</summary>
       <ul>
         <li>50 % bei Beauftragung, 50 % bei Übergabe. Zahlbar innerhalb von 14 Tagen.</li>
-        <li>Betreuung pro Quartal wird jeweils zu Quartalsbeginn berechnet, Mindestlaufzeit 2 Quartale.</li>
+        <li>Betreuung pro Quartal wird jeweils zu Quartalsbeginn berechnet.</li>
         <li class="pruefen">Rechnungsstellung durch Pacific Origins LLC (USA). Keine deutsche Umsatzsteuer, Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).</li>
         <li>Dieses Angebot gilt bis <span id="valid"></span>.</li>
       </ul>
@@ -455,7 +461,6 @@ $("p-base").textContent = eur(P.base);
 $("p-runde").textContent = eur(P.runde);
 $("p-s100").textContent = "+ " + eur(P.s100);
 $("p-stunde").textContent = "für " + eur(P.stunde) + " pro Stunde.";
-$("p-stufen").textContent = "Ab " + CONFIG.minStunden + " Std.: " + CONFIG.stufen.slice().reverse().map(([h, s]) => (h === CONFIG.minStunden ? "" : "ab " + h + " Std. ") + eur(s) + "/Std.").join(", ");
 const rate = h => CONFIG.stufen.find(([ab]) => h >= ab)[1];
 $("book").href = CONFIG.bookingUrl;
 $("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Frage zum Angebot " + CONFIG.quoteRef);
@@ -479,7 +484,7 @@ function render() {
   $("o-stunden").textContent = state.stunden + " Std.";
   $("h-minus").disabled = state.stunden <= CONFIG.minStunden;
   $("h-plus").disabled = state.stunden >= CONFIG.maxStunden;
-  $("p-quartal").textContent = eur(state.stunden * rate(state.stunden)) + " pro Quartal (" + eur(rate(state.stunden)) + "/Std.), Mindestlaufzeit 2 Quartale";
+  $("p-quartal").textContent = eur(state.stunden * rate(state.stunden)) + " pro Quartal (" + eur(rate(state.stunden)) + "/Std.)";
   const half = Math.round(r.once / 2);
   $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
   $("o-runden").textContent = state.runden;
