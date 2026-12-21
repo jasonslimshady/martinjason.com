@@ -24,7 +24,7 @@
   --max:1180px; --pad:clamp(1rem,4vw,2.5rem);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:var(--accent)}
@@ -40,7 +40,8 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .lede{font-size:1.25rem;line-height:1.5;color:var(--muted);margin:1.1rem 0 0;max-width:36em}
 
 /* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-size:.95rem;color:var(--muted)}
+.site-top{position:sticky;top:0;z-index:40;background:rgba(247,245,241,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:.95rem;color:var(--muted)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;text-decoration:none}
 .brand img{width:32px;height:32px}
 .brand small{display:block;font-weight:400;font-size:.8rem;color:var(--soft)}
@@ -50,7 +51,7 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .pdp{padding-top:clamp(1rem,3vw,2.5rem)}
 .pdp-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"media head" "media cfg";column-gap:clamp(2rem,4.5vw,4rem);align-items:start}
 .pdp-head{grid-area:head}
-.pdp-media{grid-area:media;position:sticky;top:24px}
+.pdp-media{grid-area:media;position:sticky;top:96px}
 .pdp-media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-xl);box-shadow:var(--shadow-strong);background:var(--surface-2)}
 .pdp-cfg{grid-area:cfg;margin-top:2.5rem}
 .cfg-title{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 1rem}
@@ -89,12 +90,16 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .radios b{display:block;font-size:.95rem}
 .radios span{font-size:.88rem;color:var(--muted)}
 .opt.col{display:block}
+.radios .step{margin:12px 0 8px}
+.radios .step button{width:34px;height:34px;font-size:17px}
+.radios .step output{min-width:58px;font-size:1rem}
+.radios small{display:block;font-size:.8rem;color:var(--soft);line-height:1.4}
 
 /* summary */
 .sum{margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-strong)}
 .sum .k{font-size:.8rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.14em;font-weight:500}
 .big{font-size:clamp(2.4rem,4vw,3rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
-.sum .net{font-size:.82rem;color:rgba(255,255,255,.6)}
+.sum .net{font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.6)}
 .lines{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid rgba(255,255,255,.14)}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.9rem}
 .lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -118,6 +123,7 @@ section{padding-block:clamp(2.8rem,6.3vw,5.6rem)}
 .tl{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tl:has(#tl-s100:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
 .tl li[hidden]{display:none}
+.tl-note{margin:1rem 0 0;font-size:.92rem;color:var(--muted)}
 .tl .d{font-weight:600;color:var(--accent);font-size:.9rem;margin-bottom:.35rem;font-variant-numeric:tabular-nums}
 
 /* Kleingedrucktes */
@@ -160,6 +166,8 @@ body.accepted .pre{display:none}
 
 @media (max-width:900px){
   .pdp-grid{grid-template-columns:1fr;grid-template-areas:"head" "media" "cfg"}
+  .site-top{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
+  html{scroll-padding-top:0}
   .pdp-media{position:static;margin-top:1.5rem}
   .pdp-cfg{margin-top:2rem}
   .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -190,7 +198,17 @@ body.accepted .pre{display:none}
 body.draft .pruefen{background:var(--warn);outline:2px dashed #c9a400;outline-offset:2px}
 body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
 
-footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px solid var(--line)}
+/* Footer: identisch mit martinjason.com */
+.footer{margin-top:3rem;padding-block:3rem;border-top:1px solid var(--line)}
+.footer a{color:inherit;text-decoration:none}
+.footer__inner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;align-items:start}
+.footer__brand p{color:var(--muted);font-size:.92rem;margin:.3rem 0 0}
+.footer__logo{font-weight:600;letter-spacing:-.01em}
+.footer__pacific-logo{display:block;height:28px;width:auto;margin-bottom:.5rem;opacity:.75}
+.footer__links{display:flex;flex-direction:column;gap:.4rem;font-size:.95rem;color:var(--muted)}
+.footer__links a:hover,.footer__legal a:hover{color:var(--ink)}
+.footer__legal{display:flex;flex-direction:column;gap:.4rem;font-size:.88rem;color:var(--soft);text-align:right}
+@media (max-width:980px){.footer__inner{grid-template-columns:1fr 1fr;grid-template-areas:"brand brand" "links legal"}.footer__brand{grid-area:brand}.footer__links{grid-area:links}.footer__legal{grid-area:legal;text-align:right}}
 
 @media print{
   body{background:#fff;padding:0}
@@ -209,19 +227,21 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
 </head>
 <body>
 
+<header class="site-top">
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="https://martinjason.com/"><img src="/images/favicon.png" alt="" width="32" height="32"><span>Jason Martin<small>freelance Performance Designer</small></span></a>
+    <a class="brand" href="https://martinjason.com/"><img src="/images/favicon.png" alt="" width="32" height="32"><span>Jason Martin<small>Performance Designer</small></span></a>
     <span class="ref" id="ref"></span>
   </div>
 </div>
+</header>
 
 <!-- HERO + KONFIGURATOR (Produktseite) -->
 <section class="pdp" id="konfig">
   <div class="wrap pdp-grid">
     <div class="pdp-head">
       <p class="eyebrow">Angebot für STRIVE</p>
-      <h1>Eure HTML-Strive,<br><em>Katharina.</em></h1>
+      <h1>Eure HTML-Strive</h1>
       <p class="lede">Gleiche Bausteine wie im Heft, halber Umfang, neu gestaltet für Laptop und Handy. Ich baue sie einmal komplett. Danach füllt Eure KI jede neue Ausgabe selbst.</p>
     </div>
 
@@ -236,12 +256,6 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
       <div class="opt base">
         <div class="t"><h3>Mantel <span class="badge">Basis</span></h3><p>Alles unten genannte, inkl. einer Korrekturschleife.</p></div>
         <div class="price" id="p-base"></div>
-      </div>
-
-      <div class="opt">
-        <div class="t"><h3>Klickzahlen pro Anzeige</h3><p>Ihr seht, wie oft jede Anzeige geklickt wurde, und könnt das Euren Werbekunden zeigen.</p></div>
-        <div class="price" id="p-klick"></div>
-        <label class="sw" aria-label="Klickzahlen pro Anzeige hinzufügen"><input type="checkbox" id="o-klick"><span></span></label>
       </div>
 
       <div class="opt">
@@ -262,15 +276,21 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
       <div class="opt col">
         <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p></div>
         <div class="radios" role="radiogroup" aria-label="Betreuung">
-          <label><input type="radio" name="betreuung" value="bedarf" checked><b>Nach Bedarf</b><span>Ihr meldet Euch, ich mache Euch ein kurzes Angebot.</span></label>
-          <label><input type="radio" name="betreuung" value="quartal"><b>15 Std. pro Quartal</b><span id="p-quartal"></span></label>
+          <label><input type="radio" name="betreuung" value="bedarf" checked><b>Nach Bedarf</b><span id="p-stunde"></span></label>
+          <label><input type="radio" name="betreuung" value="quartal"><b>Stunden pro Quartal</b><small id="p-stufen"></small>
+            <span class="step">
+              <button type="button" id="h-minus" aria-label="Eine Stunde weniger">−</button>
+              <output id="o-stunden" aria-live="polite"></output>
+              <button type="button" id="h-plus" aria-label="Eine Stunde mehr">+</button>
+            </span>
+            <span id="p-quartal"></span></label>
         </div>
       </div>
 
       <aside class="sum" aria-live="polite">
         <div class="k">Einmalig</div>
         <div class="big" id="total"></div>
-        <div class="net">netto, zzgl. ggf. USt.</div>
+        <div class="net">Nettobetrag. Die Leistung erbringt die Pacific Origins LLC (USA). Die Umsatzsteuer schuldet Ihr als Leistungsempfänger (Steuerschuldnerschaft des Leistungsempfängers, Reverse Charge nach § 13b UStG), sie wird daher nicht ausgewiesen.</div>
         <ul class="lines" id="lines"></ul>
         <div class="recur" id="recur"></div>
         <div class="pay" id="pay"></div>
@@ -302,12 +322,13 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
     <p class="eyebrow">So läuft's ab</p>
     <h2>Fertig, bevor Ihr in die <em>Produktion</em> geht</h2>
     <ol class="cards tl">
-      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg></span><div class="d">Mitte Januar</div><span class="txt">Kick-off-Call</span></li>
+      <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg></span><div class="d">So schnell wie möglich</div><span class="txt">Kick-off-Call</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><div class="d">13. Februar</div><span class="txt">Die ersten 3 Seiten: Cover &amp; Inhalt, Interview, Story</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7M9 12h5"/></svg></span><div class="d">20. März</div><span class="txt">Komplette Ausgabe, danach Eure Korrekturen</span></li>
       <li class="card" id="tl-s100" hidden><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><div class="d">17. April</div><span class="txt">STRIVE 100 als Listing-Format</span></li>
       <li class="card"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/><path d="M5 21h14"/></svg></span><div class="d">30. April</div><span class="txt">Übergabe an Euren Shopify-Entwickler &amp; KI-Testlauf</span></li>
     </ol>
+    <p class="tl-note">Die Termine dazwischen sind Richtwerte und können sich verschieben. Fest steht nur die Deadline: die Übergabe am 30. April.</p>
   </div>
 </section>
 
@@ -352,9 +373,9 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
       <p class="eyebrow">Beauftragen</p>
       <h2>Passt? Dann legen wir <em>los.</em></h2>
       <form class="form" id="form" novalidate>
-        <label class="f">Name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="f">Name<input type="text" name="name" autocomplete="name" value="Katharina Wolff" required></label>
         <label class="f">Rolle bei STRIVE<input type="text" name="role" autocomplete="organization-title" placeholder="z. B. Herausgeberin"></label>
-        <label class="f">E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="f">E-Mail<input type="email" name="email" autocomplete="email" value="wolff@strive-magazine.de" required></label>
         <div class="sig-head"><span id="sig-label">Unterschrift</span><button type="button" id="sig-clear">Löschen</button></div>
         <div class="sig" id="sig"><canvas id="sig-canvas" role="img" aria-labelledby="sig-label"></canvas><div class="hint"><span>Hier mit Maus oder Finger unterschreiben</span></div></div>
         <label class="chk"><input type="checkbox" name="ok" required><span>Ich beauftrage die oben gewählten Leistungen verbindlich zu den Bedingungen dieses Angebots.</span></label>
@@ -377,9 +398,28 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
   </div>
 </section>
 
-<footer>
-  <div class="wrap">Pacific Origins LLC · Jason Martin · freelance Performance Designer · martinjason.com</div>
-</footer>
+<footer class="footer"><div class="wrap footer__inner">
+    <div class="footer__brand">
+      <picture>
+        <source srcset="/images/pacific-origins-logo-256x85.avif" type="image/avif" />
+        <img src="/images/pacific-origins-logo-256x85.png" alt="Pacific Origins" class="footer__pacific-logo" width="256" height="85" />
+      </picture>
+      <span class="footer__logo">Jason Martin</span>
+      <p>Performance Designer</p>
+    </div>
+    <div class="footer__links">
+      <a href="/#loesung">Leistungen</a>
+      <a href="/#work">Galerien</a>
+      <a href="/blog">Blog</a>
+      <a href="/#about">Über mich</a>
+      <a href="/booking">Kontakt</a>
+    </div>
+    <div class="footer__legal">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <span>© <span id="year"></span> Jason Martin</span>
+    </div>
+  </div></footer>
 
 <div class="mbar"><span><small>Einmalig, netto</small><b id="mtotal"></b></span><a href="#beauftragen">Beauftragen</a></div>
 
@@ -388,7 +428,10 @@ footer{padding:40px 0 60px;color:var(--soft);font-size:.85rem;border-top:1px sol
 const CONFIG = {
   quoteRef: "ANG-21-12-2026",            // Angebotsnummer
   validUntil: "31.01.2027",
-  prices: { base: 4900, klick: 250, runde: 390, s100: 1300, quartal: 850 },
+  prices: { base: 4900, runde: 390, s100: 1300, stunde: 60 },
+  // Betreuung pro Quartal: Stundensatz nach gebuchten Stunden (ab ... Std.)
+  stufen: [[15, 45], [10, 50], [5, 55]],
+  minStunden: 5, maxStunden: 40, startStunden: 15,
   maxRunden: 3,
   contactEmail: "info@martinjason.com",
   bookingUrl: "https://martinjason.com/booking",
@@ -401,27 +444,28 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const eur = n => n.toLocaleString("de-DE") + " €";
 const P = CONFIG.prices;
-const state = { klick:false, runden:0, s100:false, betreuung:"bedarf" };
+const state = { runden:0, s100:false, betreuung:"bedarf", stunden:CONFIG.startStunden };
 
 if (new URLSearchParams(location.search).has("entwurf")) document.body.classList.add("draft");
 
 $("ref").textContent = CONFIG.quoteRef;
+$("year").textContent = new Date().getFullYear();
 $("valid").textContent = CONFIG.validUntil;
 $("p-base").textContent = eur(P.base);
-$("p-klick").textContent = "+ " + eur(P.klick);
 $("p-runde").textContent = eur(P.runde);
 $("p-s100").textContent = "+ " + eur(P.s100);
-$("p-quartal").textContent = eur(P.quartal) + " pro Quartal, Mindestlaufzeit 2 Quartale";
+$("p-stunde").textContent = "für " + eur(P.stunde) + " pro Stunde.";
+$("p-stufen").textContent = "Ab " + CONFIG.minStunden + " Std.: " + CONFIG.stufen.slice().reverse().map(([h, s]) => (h === CONFIG.minStunden ? "" : "ab " + h + " Std. ") + eur(s) + "/Std.").join(", ");
+const rate = h => CONFIG.stufen.find(([ab]) => h >= ab)[1];
 $("book").href = CONFIG.bookingUrl;
 $("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Frage zum Angebot " + CONFIG.quoteRef);
 
 function calc() {
   const lines = [["Mantel", P.base]];
-  if (state.klick) lines.push(["Klickzahlen pro Anzeige", P.klick]);
   if (state.runden) lines.push([state.runden + " weitere Korrekturschleife" + (state.runden > 1 ? "n" : ""), state.runden * P.runde]);
   if (state.s100) lines.push(["STRIVE 100", P.s100]);
   const once = lines.reduce((s, l) => s + l[1], 0);
-  const quarter = state.betreuung === "quartal" ? P.quartal : 0;
+  const quarter = state.betreuung === "quartal" ? state.stunden * rate(state.stunden) : 0;
   return { lines, once, quarter };
 }
 
@@ -431,7 +475,11 @@ function render() {
   $("mtotal").textContent = eur(r.once);
   $("lines").innerHTML = "";
   r.lines.forEach(([t, v]) => { const li = document.createElement("li"); li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = t; li.children[1].textContent = eur(v); $("lines").appendChild(li); });
-  $("recur").textContent = r.quarter ? "+ Betreuung: " + eur(r.quarter) + " pro Quartal" : "Betreuung: nach Bedarf";
+  $("recur").textContent = r.quarter ? "+ Betreuung: " + state.stunden + " Std. × " + eur(rate(state.stunden)) + " = " + eur(r.quarter) + " pro Quartal" : "Betreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)";
+  $("o-stunden").textContent = state.stunden + " Std.";
+  $("h-minus").disabled = state.stunden <= CONFIG.minStunden;
+  $("h-plus").disabled = state.stunden >= CONFIG.maxStunden;
+  $("p-quartal").textContent = eur(state.stunden * rate(state.stunden)) + " pro Quartal (" + eur(rate(state.stunden)) + "/Std.), Mindestlaufzeit 2 Quartale";
   const half = Math.round(r.once / 2);
   $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
   $("o-runden").textContent = state.runden;
@@ -441,10 +489,12 @@ function render() {
   $("submit").textContent = "Verbindlich beauftragen · " + eur(r.once);
 }
 
-$("o-klick").addEventListener("change", e => { state.klick = e.target.checked; render(); });
 $("o-s100").addEventListener("change", e => { state.s100 = e.target.checked; render(); });
 $("r-minus").addEventListener("click", () => { state.runden = Math.max(0, state.runden - 1); render(); });
 $("r-plus").addEventListener("click", () => { state.runden = Math.min(CONFIG.maxRunden, state.runden + 1); render(); });
+const pickQuartal = () => { const q = document.querySelector("input[name=betreuung][value=quartal]"); q.checked = true; state.betreuung = "quartal"; };
+$("h-minus").addEventListener("click", e => { e.preventDefault(); pickQuartal(); state.stunden = Math.max(CONFIG.minStunden, state.stunden - 1); render(); });
+$("h-plus").addEventListener("click", e => { e.preventDefault(); pickQuartal(); state.stunden = Math.min(CONFIG.maxStunden, state.stunden + 1); render(); });
 document.querySelectorAll("input[name=betreuung]").forEach(i => i.addEventListener("change", e => { state.betreuung = e.target.value; render(); }));
 render();
 
@@ -523,7 +573,7 @@ $("form").addEventListener("submit", async e => {
     const body = "Hallo Jason,\n\nhiermit beauftrage ich verbindlich das Angebot " + CONFIG.quoteRef + " mit dieser Auswahl:\n\n" +
       r.lines.map(([t, v]) => "- " + t + ": " + eur(v)).join("\n") +
       "\n\nEinmalig gesamt: " + eur(r.once) + " netto" +
-      (r.quarter ? "\nBetreuung: " + eur(r.quarter) + " pro Quartal" : "\nBetreuung: nach Bedarf") +
+      (r.quarter ? "\nBetreuung: " + state.stunden + " Std. pro Quartal, " + eur(r.quarter) + " pro Quartal" : "\nBetreuung: nach Bedarf (" + eur(P.stunde) + " pro Stunde)") +
       "\n\n" + name + (role ? ", " + role : "") + "\n" + email;
     location.href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Beauftragung " + CONFIG.quoteRef) + "&body=" + encodeURIComponent(body);
   }

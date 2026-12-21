@@ -67,8 +67,13 @@ function linesTable(r: Row) {
   return { html: `<table style="border-collapse:collapse;width:100%;max-width:520px">${rows}</table>`, text };
 }
 
-const betreuung = (r: Row) =>
-  Number(r.total_quarter) > 0 ? `${eur(r.total_quarter)} pro Quartal` : "nach Bedarf";
+const betreuung = (r: Row) => {
+  const h = Number(r.selection?.stunden) || 0;
+  if (Number(r.total_quarter) > 0) {
+    return h ? `${h} Std. pro Quartal à ${eur(Number(r.total_quarter) / h)} = ${eur(r.total_quarter)} pro Quartal` : `${eur(r.total_quarter)} pro Quartal`;
+  }
+  return "nach Bedarf (60 € pro Stunde)";
+};
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
