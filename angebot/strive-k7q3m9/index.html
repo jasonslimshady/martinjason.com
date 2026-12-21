@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Angebot für STRIVE · Jason Martin</title>
+<style>
+:root{
+  --bg:#f7f3ec; --card:#ffffff; --ink:#1c1a17; --soft:#6d665c; --line:#e4dccf;
+  --accent:#2f54eb; --accent-ink:#ffffff; --ok:#1f7a4d; --warn:#fff3a8;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin-bottom:18px}
+h3{font-size:19px;line-height:1.3}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font:600 12px/1 -apple-system,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-size:14px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{padding:28px 0 56px}
+.hero .lead{font-size:19px;color:var(--soft);max-width:640px;margin:18px 0 0}
+.pages{display:flex;gap:14px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pages figure{margin:0;flex:0 0 min(72%,300px);scroll-snap-align:start}
+.pages img,.pages .ph{width:100%;aspect-ratio:203/275;object-fit:cover;border-radius:6px;box-shadow:0 14px 34px rgba(28,26,23,.16);background:#ece4d6;display:block}
+.pages .ph{display:grid;place-items:center;text-align:center;color:var(--soft);font-size:13px;padding:16px;border:2px dashed #d6cbb8;box-shadow:none}
+.pages figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+
+/* included */
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.inc div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.inc b{display:block;margin-bottom:4px}
+.inc span{color:var(--soft);font-size:15px}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:12px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.opt.base{border-color:var(--ink)}
+.opt .t{flex:1}
+.opt .t p{color:var(--soft);font-size:15px;margin:4px 0 0}
+.price{font-weight:600;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;margin-left:6px;vertical-align:2px}
+
+/* switch */
+.sw{position:relative;width:52px;height:30px;flex:none;margin-top:2px}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:#d8cfc1;border-radius:999px;transition:.2s;cursor:pointer}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+span{background:var(--accent)}
+.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:focus-visible+span{outline:3px solid #9db0ff;outline-offset:2px}
+
+/* stepper */
+.step{display:flex;align-items:center;gap:8px;flex:none}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:22px;text-align:center;font-weight:600;font-size:18px}
+
+/* radio cards */
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.radios label{display:block;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff}
+.radios input{position:absolute;opacity:0}
+.radios label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.radios label:has(input:focus-visible){outline:3px solid #9db0ff}
+.radios b{display:block;font-size:15px}
+.radios span{font-size:14px;color:var(--soft)}
+.opt.col{display:block}
+
+/* summary */
+.sum{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:var(--r);padding:22px}
+.sum .k{font-size:13px;color:#bdb5a8;text-transform:uppercase;letter-spacing:.1em}
+.big{font-family:Georgia,serif;font-size:48px;line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.sum .net{font-size:13px;color:#bdb5a8}
+.lines{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid #3b3833}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #3b3833;font-size:14px}
+.lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.recur{margin-top:14px;font-size:14px;color:#e8e2d8}
+.pay{margin-top:10px;font-size:13px;color:#bdb5a8}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:18px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:15px 20px;font:600 16px -apple-system,Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tl li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative}
+.tl .d{font-weight:600;color:var(--accent);font-size:14px}
+.tl li[hidden]{display:none}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-weight:400}
+details[open] summary::after{content:"−"}
+details ul{margin:0 0 14px;padding-left:20px;color:var(--soft)}
+
+/* form */
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;max-width:640px}
+.form label.f{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.form input[type=text],.form input[type=email]{display:block;width:100%;margin-top:6px;font:16px inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--soft);margin:6px 0 4px}
+.form .chk input{margin-top:4px;width:18px;height:18px;flex:none}
+.err{color:#b3261e;font-size:14px;margin-top:10px;min-height:1em}
+
+/* done */
+.done{display:none}
+body.accepted .done{display:block}
+body.accepted .pre{display:none}
+.files{display:grid;gap:10px;margin-top:18px;max-width:640px}
+.files a,.files div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.files small{color:var(--soft)}
+.tick{width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+
+/* mobile sticky total */
+.mbar{display:none}
+@media (max-width:860px){
+  .cfg{grid-template-columns:1fr}
+  .sum{position:static}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.2)}
+  .mbar b{font-family:Georgia,serif;font-size:24px;font-weight:400}
+  .mbar a{background:var(--accent);color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:600;font-size:15px}
+  body{padding-bottom:80px}
+  body.accepted .mbar{display:none}
+  .radios{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .opt{flex-wrap:wrap}
+  .opt .t{flex-basis:100%}
+  .opt .price{margin-right:auto;align-self:center}
+}
+
+/* draft markers: only visible with ?entwurf in the URL */
+.pruefen{background:none}
+body.draft .pruefen{background:var(--warn);outline:2px dashed #c9a400;outline-offset:2px}
+body.draft .pruefen::before{content:"PRÜFEN: ";font-weight:700}
+
+footer{padding:40px 0 60px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+
+@media print{
+  body{background:#fff;padding:0}
+  .mbar,.btn,.form,.pages,.noprint,details summary::after{display:none!important}
+  details{border:0;padding:0}details>*{display:block}
+  section{padding:18px 0;break-inside:avoid}
+  .sum{background:#fff;color:#000;border:1px solid #000}
+  .sum .k,.sum .net,.pay,.lines li{color:#000}
+  .lines{border-color:#000}.lines li{border-color:#999}
+  .cfg{grid-template-columns:1fr}
+  body.accepted .pre{display:block}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <span><b>Jason Martin</b> · freelance Performance Designer</span>
+    <span id="ref"></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Angebot für STRIVE</p>
+    <h1>Eure HTML-Strive,<br>Katharina.</h1>
+    <p class="lead">Gleiche Bausteine wie im Heft, halber Umfang, neu gestaltet für Laptop und Handy. Ich baue sie einmal komplett. Danach füllt Eure KI jede neue Ausgabe selbst.</p>
+
+    <!-- Lege die Grafiken neben diese Datei: strive-seite-1.jpg, strive-seite-2.jpg, strive-seite-3.jpg -->
+    <div class="pages" aria-label="Seiten aus der STRIVE">
+      <figure><img src="strive-seite-1.jpg" alt="STRIVE Seite" data-ph="Seite 1"></figure>
+      <figure><img src="strive-seite-2.jpg" alt="STRIVE Seite" data-ph="Seite 2"></figure>
+      <figure><img src="strive-seite-3.jpg" alt="STRIVE Seite" data-ph="Seite 3"></figure>
+    </div>
+  </div>
+</header>
+
+<!-- INCLUDED -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Das ist immer drin</p>
+    <h2>Der Mantel für alle künftigen Ausgaben</h2>
+    <div class="inc">
+      <div><b>Neue Gestaltung aller Rubriken</b><span>Vom Cover bis zur letzten Kolumne, für Laptop und Handy. Im STRIVE-Look, gebaut darauf, dass gelesen und geklickt wird.</span></div>
+      <div><b>Alle Bausteine aus Eurem Prototyp</b><span>Video, Audio, Infokarten, Reiter, Fotostrecken, Kennzahlen. Nichts Neues, alles schöner.</span></div>
+      <div><b>Anzeigen &amp; Eigenwerbung</b><span>Motiv mit Link, Advertorial, Audio, Video, Shop, Countdown, Event-Anmeldung.</span></div>
+      <div><b>Fertig befüllt</b><span>Mit der Ausgabe 05/2026 als Referenz, inkl. PDF-Fassung zum Herunterladen.</span></div>
+      <div><b>Eure KI übernimmt</b><span>Kurze Anleitung für Euer Claude und ein gemeinsamer Testlauf, damit Ihr neue Ausgaben selbst befüllt.</span></div>
+      <div><b>Fertig für Euren Shopify-Entwickler</b><span>Ich übergebe die fertigen Dateien mit Einbau-Anleitung. Die Einbindung übernimmt er.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section id="konfig">
+  <div class="wrap">
+    <p class="kicker">Stellt es Euch zusammen</p>
+    <h2>Was darf es sein?</h2>
+    <div class="cfg">
+      <div>
+        <div class="opt base">
+          <div class="t"><h3>Mantel <span class="badge">Basis</span></h3><p>Alles oben genannte, inkl. einer Korrekturschleife.</p></div>
+          <div class="price" id="p-base"></div>
+        </div>
+
+        <div class="opt">
+          <div class="t"><h3>Klickzahlen pro Anzeige</h3><p>Ihr seht, wie oft jede Anzeige geklickt wurde, und könnt das Euren Werbekunden zeigen.</p></div>
+          <div class="price" id="p-klick"></div>
+          <label class="sw" aria-label="Klickzahlen pro Anzeige hinzufügen"><input type="checkbox" id="o-klick"><span></span></label>
+        </div>
+
+        <div class="opt">
+          <div class="t"><h3>Weitere Korrekturschleifen</h3><p>Eine ist im Mantel enthalten. Jede weitere: <span id="p-runde"></span>.</p></div>
+          <div class="step">
+            <button type="button" id="r-minus" aria-label="Eine Korrekturschleife weniger">−</button>
+            <output id="o-runden" aria-live="polite">0</output>
+            <button type="button" id="r-plus" aria-label="Eine Korrekturschleife mehr">+</button>
+          </div>
+        </div>
+
+        <div class="opt">
+          <div class="t"><h3>STRIVE 100 als Listing-Format</h3><p>Die 100 einflussreichsten Frauen digital: Kategorien, Porträt-Karten, Filter. Rechtzeitig fürs Listing im Juni.</p></div>
+          <div class="price" id="p-s100"></div>
+          <label class="sw" aria-label="STRIVE 100 hinzufügen"><input type="checkbox" id="o-s100"><span></span></label>
+        </div>
+
+        <div class="opt col">
+          <div class="t"><h3>Betreuung nach der Übergabe</h3><p>Für neue Rubriken, Formate und alles, wo Ihr an Grenzen stoßt.</p></div>
+          <div class="radios" role="radiogroup" aria-label="Betreuung">
+            <label><input type="radio" name="betreuung" value="bedarf" checked><b>Nach Bedarf</b><span>Ihr meldet Euch, ich mache Euch ein kurzes Angebot.</span></label>
+            <label><input type="radio" name="betreuung" value="quartal"><b>15 Std. pro Quartal</b><span id="p-quartal"></span></label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sum" aria-live="polite">
+        <div class="k">Einmalig</div>
+        <div class="big" id="total"></div>
+        <div class="net">netto, zzgl. ggf. USt.</div>
+        <ul class="lines" id="lines"></ul>
+        <div class="recur" id="recur"></div>
+        <div class="pay" id="pay"></div>
+        <a class="btn noprint" href="#beauftragen">Weiter zur Beauftragung</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="wrap">
+    <p class="kicker">So läuft's ab</p>
+    <h2>Fertig, bevor Ihr in die Produktion geht</h2>
+    <ol class="tl">
+      <li><div class="d">Mitte Januar</div>Kick-off-Call</li>
+      <li><div class="d">13. Februar</div>Die ersten 3 Seiten: Cover &amp; Inhalt, Interview, Story</li>
+      <li><div class="d">20. März</div>Komplette Ausgabe, danach Eure Korrekturen</li>
+      <li id="tl-s100" hidden><div class="d">17. April</div>STRIVE 100 als Listing-Format</li>
+      <li><div class="d">30. April</div>Übergabe an Euren Shopify-Entwickler &amp; KI-Testlauf</li>
+    </ol>
+  </div>
+</section>
+
+<!-- DETAILS -->
+<section>
+  <div class="wrap">
+    <p class="kicker">Das Kleingedruckte</p>
+    <h2>Damit wir vom Gleichen sprechen</h2>
+    <details>
+      <summary>Annahmen</summary>
+      <ul>
+        <li>Funktionsumfang wie in Eurem Prototyp. Neue Funktionen sind ein eigenes Angebot.</li>
+        <li>Gestaltung im bestehenden STRIVE-Look (Schriften, Farben).</li>
+        <li>Ihr liefert alle Inhalte: Texte, Fotos, Videos, Anzeigenmotive.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Nicht enthalten</summary>
+      <ul>
+        <li>Einbindung in Euren Shopify-Shop (übernimmt Euer Shopify-Entwickler)</li>
+        <li>Produktion von Video und Audio, Texte</li>
+        <li>Login oder Bezahlschranke, Änderungen an strive-magazine.de</li>
+        <li>Hosting-Kosten</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Zahlung &amp; Rechnung</summary>
+      <ul>
+        <li>50 % bei Beauftragung, 50 % bei Übergabe. Zahlbar innerhalb von 14 Tagen.</li>
+        <li>Betreuung pro Quartal wird jeweils zu Quartalsbeginn berechnet, Mindestlaufzeit 2 Quartale.</li>
+        <li class="pruefen">Rechnungsstellung durch Pacific Origins LLC (USA). Keine deutsche Umsatzsteuer, Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).</li>
+        <li>Dieses Angebot gilt bis <span id="valid"></span>.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ACCEPT -->
+<section id="beauftragen">
+  <div class="wrap">
+    <div class="pre">
+      <p class="kicker">Beauftragen</p>
+      <h2>Passt? Dann legen wir los.</h2>
+      <form class="form" id="form" novalidate>
+        <label class="f">Name<input type="text" name="name" autocomplete="name" required></label>
+        <label class="f">Rolle bei STRIVE<input type="text" name="role" autocomplete="organization-title" placeholder="z. B. Herausgeberin"></label>
+        <label class="f">E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label class="chk"><input type="checkbox" name="ok" required><span>Ich beauftrage die oben gewählten Leistungen verbindlich zu den Bedingungen dieses Angebots.</span></label>
+        <button class="btn" type="submit" id="submit">Verbindlich beauftragen</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+
+    <div class="done">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Danke, wir starten!</h2>
+      <p id="done-txt">Ich melde mich innerhalb von 24 Stunden mit der Anzahlungsrechnung und den nächsten Schritten.</p>
+      <div class="files">
+        <a href="#" id="dl-pdf"><span>Angebot mit Eurer Auswahl<br><small>als PDF speichern</small></span><span>↓</span></a>
+        <a href="#" id="book" target="_blank" rel="noopener"><span>Kick-off-Termin<br><small>direkt einen Termin wählen</small></span><span>→</span></a>
+        <div><span>Anzahlungsrechnung<br><small>kommt per E-Mail</small></span><span>⏳</span></div>
+        <a href="#" id="mail"><span>Fragen?<br><small>Schreib mir direkt</small></span><span>✉</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Pacific Origins LLC · Jason Martin · freelance Performance Designer · martinjason.com</div>
+</footer>
+
+<div class="mbar"><span><small style="display:block;font-size:12px;color:#bdb5a8">Einmalig, netto</small><b id="mtotal"></b></span><a href="#beauftragen">Beauftragen</a></div>
+
+<script>
+/* ===== Einstellungen: hier anpassen ===== */
+const CONFIG = {
+  quoteRef: "ANG-21-12-2026",            // Angebotsnummer
+  validUntil: "31.01.2027",
+  prices: { base: 4900, klick: 250, runde: 390, s100: 1300, quartal: 850 },
+  maxRunden: 3,
+  contactEmail: "info@martinjason.com",
+  bookingUrl: "https://martinjason.com/booking",
+  // Optional: Supabase speichert Annahme + Aufrufe. Leer lassen = Annahme per E-Mail.
+  supabaseUrl: "https://blibykmyvkdtdvgzuwyr.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsaWJ5a215dmtkdGR2Z3p1d3lyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4NDI4ODYsImV4cCI6MjA5MzQxODg4Nn0.9CeJ9wNUcA7_3CXWXZ2rEZZMkbEYmBSQVvvv5ycNINA"
+};
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+const eur = n => n.toLocaleString("de-DE") + " €";
+const P = CONFIG.prices;
+const state = { klick:false, runden:0, s100:false, betreuung:"bedarf" };
+
+if (new URLSearchParams(location.search).has("entwurf")) document.body.classList.add("draft");
+
+// image placeholders until the PDF graphics are uploaded
+document.querySelectorAll(".pages img").forEach(img => {
+  const swap = () => { const d = document.createElement("div"); d.className = "ph"; d.textContent = img.dataset.ph + ": Grafik hier hochladen (" + img.getAttribute("src") + ")"; img.replaceWith(d); };
+  if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener("error", swap);
+});
+
+$("ref").textContent = CONFIG.quoteRef;
+$("valid").textContent = CONFIG.validUntil;
+$("p-base").textContent = eur(P.base);
+$("p-klick").textContent = "+ " + eur(P.klick);
+$("p-runde").textContent = eur(P.runde);
+$("p-s100").textContent = "+ " + eur(P.s100);
+$("p-quartal").textContent = eur(P.quartal) + " pro Quartal, Mindestlaufzeit 2 Quartale";
+$("book").href = CONFIG.bookingUrl;
+$("mail").href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Frage zum Angebot " + CONFIG.quoteRef);
+
+function calc() {
+  const lines = [["Mantel", P.base]];
+  if (state.klick) lines.push(["Klickzahlen pro Anzeige", P.klick]);
+  if (state.runden) lines.push([state.runden + " weitere Korrekturschleife" + (state.runden > 1 ? "n" : ""), state.runden * P.runde]);
+  if (state.s100) lines.push(["STRIVE 100", P.s100]);
+  const once = lines.reduce((s, l) => s + l[1], 0);
+  const quarter = state.betreuung === "quartal" ? P.quartal : 0;
+  return { lines, once, quarter };
+}
+
+function render() {
+  const r = calc();
+  $("total").textContent = eur(r.once);
+  $("mtotal").textContent = eur(r.once);
+  $("lines").innerHTML = "";
+  r.lines.forEach(([t, v]) => { const li = document.createElement("li"); li.innerHTML = "<span></span><span></span>"; li.children[0].textContent = t; li.children[1].textContent = eur(v); $("lines").appendChild(li); });
+  $("recur").textContent = r.quarter ? "+ Betreuung: " + eur(r.quarter) + " pro Quartal" : "Betreuung: nach Bedarf";
+  const half = Math.round(r.once / 2);
+  $("pay").textContent = "Davon " + eur(half) + " bei Beauftragung, " + eur(r.once - half) + " bei Übergabe.";
+  $("o-runden").textContent = state.runden;
+  $("r-minus").disabled = state.runden <= 0;
+  $("r-plus").disabled = state.runden >= CONFIG.maxRunden;
+  $("tl-s100").hidden = !state.s100;
+  $("submit").textContent = "Verbindlich beauftragen · " + eur(r.once);
+}
+
+$("o-klick").addEventListener("change", e => { state.klick = e.target.checked; render(); });
+$("o-s100").addEventListener("change", e => { state.s100 = e.target.checked; render(); });
+$("r-minus").addEventListener("click", () => { state.runden = Math.max(0, state.runden - 1); render(); });
+$("r-plus").addEventListener("click", () => { state.runden = Math.min(CONFIG.maxRunden, state.runden + 1); render(); });
+document.querySelectorAll("input[name=betreuung]").forEach(i => i.addEventListener("change", e => { state.betreuung = e.target.value; render(); }));
+render();
+
+// optional Supabase helpers
+const sb = (table, row) => fetch(CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + table, {
+  method: "POST",
+  headers: { "apikey": CONFIG.supabaseAnonKey, "Authorization": "Bearer " + CONFIG.supabaseAnonKey, "Content-Type": "application/json", "Prefer": "return=minimal" },
+  body: JSON.stringify(row)
+});
+const useSb = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey);
+if (useSb && !document.body.classList.contains("draft")) {
+  sb("quote_views", { quote_ref: CONFIG.quoteRef, user_agent: navigator.userAgent }).catch(() => {});
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target.elements, err = $("err");
+  err.textContent = "";
+  const name = f.name.value.trim(), email = f.email.value.trim(), role = f.role.value.trim();
+  if (!name) { err.textContent = "Bitte gib Deinen Namen an."; f.name.focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Bitte gib eine gültige E-Mail-Adresse an."; f.email.focus(); return; }
+  if (!f.ok.checked) { err.textContent = "Bitte bestätige die Beauftragung mit dem Haken."; return; }
+
+  const r = calc();
+  const selection = { ...state, lines: r.lines };
+  const btn = $("submit");
+  btn.disabled = true; btn.textContent = "Wird gesendet …";
+
+  if (useSb) {
+    try {
+      const res = await sb("quote_acceptances", { quote_ref: CONFIG.quoteRef, selection, total_once: r.once, total_quarter: r.quarter, name, role, email, user_agent: navigator.userAgent });
+      if (!res.ok) throw new Error(res.status);
+    } catch (x) {
+      err.textContent = "Das hat nicht geklappt. Bitte versuch es noch einmal oder schreib mir an " + CONFIG.contactEmail + ".";
+      btn.disabled = false; render(); return;
+    }
+  } else {
+    const body = "Hallo Jason,\n\nhiermit beauftrage ich verbindlich das Angebot " + CONFIG.quoteRef + " mit dieser Auswahl:\n\n" +
+      r.lines.map(([t, v]) => "- " + t + ": " + eur(v)).join("\n") +
+      "\n\nEinmalig gesamt: " + eur(r.once) + " netto" +
+      (r.quarter ? "\nBetreuung: " + eur(r.quarter) + " pro Quartal" : "\nBetreuung: nach Bedarf") +
+      "\n\n" + name + (role ? ", " + role : "") + "\n" + email;
+    location.href = "mailto:" + CONFIG.contactEmail + "?subject=" + encodeURIComponent("Beauftragung " + CONFIG.quoteRef) + "&body=" + encodeURIComponent(body);
+  }
+
+  $("done-txt").textContent = "Danke, " + name.split(" ")[0] + ". Ich melde mich innerhalb von 24 Stunden mit der Anzahlungsrechnung und den nächsten Schritten.";
+  document.body.classList.add("accepted");
+  $("beauftragen").scrollIntoView();
+});
+
+$("dl-pdf").addEventListener("click", e => { e.preventDefault(); window.print(); });
+</script>
+</body>
+</html>

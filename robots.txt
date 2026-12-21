@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /index.backup.html
 Disallow: /index.backup-2026-08-15.html
+Disallow: /angebot/
 
 Sitemap: https://martinjason.com/sitemap.xml
