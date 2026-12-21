@@ -34,8 +34,18 @@ const eur = (n: unknown) => Number(n || 0).toLocaleString("de-DE") + " €";
 type Row = {
   id: string; quote_ref: string; selection: { lines?: [string, number][] } & Record<string, unknown>;
   total_once: number; total_quarter: number; name: string; role: string | null; email: string;
-  accepted_at: string;
+  accepted_at: string; signature: string | null;
 };
+
+// Unterschrift (data-URL) als Inline-Bild + Anhang für Resend
+function signatureParts(r: Row) {
+  const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(r.signature ?? "");
+  if (!m) return { html: "", attachments: [] as Record<string, string>[] };
+  return {
+    html: `<p style="margin:18px 0 4px"><b>Unterschrift</b></p><img src="cid:unterschrift" alt="Unterschrift" width="300" style="display:block;border:1px solid #e4dccf;border-radius:8px;background:#fff">`,
+    attachments: [{ filename: "unterschrift.png", content: m[1], content_id: "unterschrift" }],
+  };
+}
 
 async function send(payload: Record<string, unknown>) {
   const res = await fetch("https://api.resend.com/emails", {
@@ -78,6 +88,7 @@ Deno.serve(async (req) => {
   const r = claimed[0];
 
   const { html: tHtml, text: tText } = linesTable(r);
+  const sig = signatureParts(r);
   const results: Record<string, string> = {};
 
   // 1) Notification to Jason
@@ -92,7 +103,9 @@ Deno.serve(async (req) => {
         <p><b>Name:</b> ${esc(r.name)}<br><b>Rolle:</b> ${esc(r.role || "–")}<br><b>E-Mail:</b> ${esc(r.email)}<br><b>Zeitpunkt:</b> ${esc(new Date(r.accepted_at).toLocaleString("de-DE", { timeZone: "Europe/Berlin" }))}</p>
         ${tHtml}
         <p style="margin-top:14px"><b>Summe einmalig:</b> ${eur(r.total_once)} netto<br><b>Betreuung:</b> ${betreuung(r)}</p>
+        ${sig.html}
       </div>`,
+      attachments: sig.attachments,
       text: `Angebot ${r.quote_ref} angenommen\n\nName: ${r.name}\nRolle: ${r.role || "–"}\nE-Mail: ${r.email}\n\n${tText}\n\nSumme einmalig: ${eur(r.total_once)} netto\nBetreuung: ${betreuung(r)}`,
     });
     results.owner = "sent";
@@ -117,10 +130,12 @@ Deno.serve(async (req) => {
           <p>danke für Deine Beauftragung! Hier ist Deine Auswahl zum Angebot ${esc(r.quote_ref)}:</p>
           ${tHtml}
           <p style="margin-top:14px"><b>Summe einmalig:</b> ${eur(r.total_once)} netto<br><b>Betreuung:</b> ${betreuung(r)}</p>
+          ${sig.html}
           <p>Ich melde mich innerhalb von 24 Stunden mit der Anzahlungsrechnung.</p>
           <p>Bei Fragen antworte einfach auf diese E-Mail.</p>
           <p>Viele Grüße<br>Jason Martin</p>
         </div>`,
+        attachments: sig.attachments,
         text: `Hallo ${r.name.split(" ")[0]},\n\ndanke für Deine Beauftragung! Hier ist Deine Auswahl zum Angebot ${r.quote_ref}:\n\n${tText}\n\nSumme einmalig: ${eur(r.total_once)} netto\nBetreuung: ${betreuung(r)}\n\nIch melde mich innerhalb von 24 Stunden mit der Anzahlungsrechnung.\n\nBei Fragen antworte einfach auf diese E-Mail.\n\nViele Grüße\nJason Martin`,
       });
       results.client = "sent";
